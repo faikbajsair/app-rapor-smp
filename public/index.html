@@ -5155,7 +5155,7 @@
           <span class="w-3 h-3 rounded-full bg-indigo-600 animate-pulse"></span>
           <h2 class="text-lg font-extrabold text-slate-900">Laporan Komparasi Leger per Tahun Ajaran</h2>
           <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-indigo-100 text-indigo-800 border border-indigo-200">
-            TA 2025/2026 & 2026/2027
+            TA 2024/2025, 2025/2026 &amp; 2026/2027
           </span>
         </div>
         <p class="text-xs text-slate-500 mt-0.5">Analisis perbandingan capaian nilai, tren mata pelajaran, ketuntasan KKM, serta perkembangan peringkat siswa antar tahun ajaran dan antar semester.</p>
@@ -5196,13 +5196,17 @@
               class="komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white border border-indigo-600 shadow-xs transition cursor-pointer">
         TA 2025/2026: Ganjil vs Genap (Kelas IX)
       </button>
+      <button type="button" onclick="applyKomparasiPreset('2425_viii_khodijah_gg')" id="preset-btn-2425-viii-gg"
+              class="komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 transition cursor-pointer">
+        TA 2024/2025: VIII Khodijah (Ganjil vs Genap)
+      </button>
+      <button type="button" onclick="applyKomparasiPreset('lintas_akhwat_8_ke_9')" id="preset-btn-lintas-8-9"
+              class="komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-300 transition cursor-pointer">
+        Lacak Angkatan: VIII Khodijah (24/25) → IX Ummu Salamah (25/26)
+      </button>
       <button type="button" onclick="applyKomparasiPreset('2526_genap_vs_2627')" id="preset-btn-2526-2627"
               class="komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 transition cursor-pointer">
         TA 2025/2026 (Genap) vs TA 2026/2027 (Aktif)
-      </button>
-      <button type="button" onclick="applyKomparasiPreset('2526_ganjil_vs_2627')" id="preset-btn-2526g-2627"
-              class="komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 transition cursor-pointer">
-        TA 2025/2026 (Ganjil) vs TA 2026/2027 (Aktif)
       </button>
     </div>
 
@@ -5228,9 +5232,10 @@
           <div>
             <label class="block text-[10px] font-semibold text-blue-900/70 mb-0.5">Semester A</label>
             <select id="komp-sem-a" onchange="renderKomparasiLeger()" class="w-full text-xs bg-white border border-blue-300 rounded-lg px-2.5 py-1.5 font-bold text-slate-800 focus:ring-2 focus:ring-blue-500">
-              <option value="Ganjil" selected>Semester Ganjil</option>
-              <option value="Genap">Semester Genap</option>
-              <option value="Tengah Semester 1">Tengah Semester 1</option>
+              <option value="Ganjil" selected>Semester Ganjil (SAS)</option>
+              <option value="Genap">Semester Genap (SAT)</option>
+              <option value="Tengah Semester 1">Tengah Semester 1 (ATS 1)</option>
+              <option value="Tengah Semester 2">Tengah Semester 2 (ATS 2)</option>
             </select>
           </div>
         </div>
@@ -5256,9 +5261,10 @@
           <div>
             <label class="block text-[10px] font-semibold text-emerald-900/70 mb-0.5">Semester B</label>
             <select id="komp-sem-b" onchange="renderKomparasiLeger()" class="w-full text-xs bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500">
-              <option value="Ganjil">Semester Ganjil</option>
-              <option value="Genap" selected>Semester Genap</option>
-              <option value="Tengah Semester 1">Tengah Semester 1</option>
+              <option value="Ganjil">Semester Ganjil (SAS)</option>
+              <option value="Genap" selected>Semester Genap (SAT)</option>
+              <option value="Tengah Semester 1">Tengah Semester 1 (ATS 1)</option>
+              <option value="Tengah Semester 2">Tengah Semester 2 (ATS 2)</option>
             </select>
           </div>
         </div>
@@ -5276,8 +5282,9 @@
             <option value="SEMUA_IX" selected>Semua Kelas IX (Gabungan)</option>
             <option value="IX ABU BAKAR">IX ABU BAKAR (Ikhwan)</option>
             <option value="IX UMMU SALAMAH">IX UMMU SALAMAH (Akhwat)</option>
-            <option value="VIII UMAR">VIII UMAR (Ikhwan)</option>
+            <option value="LINTAS_AKHWAT_8_9">Lacak Angkatan: VIII Khodijah → IX Ummu Salamah</option>
             <option value="VIII KHODIJAH">VIII KHODIJAH (Akhwat)</option>
+            <option value="VIII UMAR">VIII UMAR (Ikhwan)</option>
             <option value="VII UTSMAN">VII UTSMAN (Ikhwan)</option>
             <option value="VII AISYAH">VII AISYAH (Akhwat)</option>
           </select>
@@ -15436,7 +15443,6 @@ function renderGradeTable(tbodyId, gradeData) {
         <td class="py-2.5 px-3 text-center text-slate-500 font-mono whitespace-nowrap" style="white-space: nowrap !important;">${idx + 1}</td>
         <td class="py-2.5 px-3 font-bold text-slate-900 whitespace-nowrap" style="white-space: nowrap !important;">${item.name}</td>
         <td class="py-2.5 px-3 whitespace-nowrap" style="white-space: nowrap !important;">
-          <span class="px-2 py-0.5 rounded text-[10px] font-extrabold whitespace-nowrap inline-block ${item.rumpunBadge}" style="white-space: nowrap !important;">${item.rumpun}</span>
         </td>
         <td class="py-2.5 px-3 text-center font-mono font-bold text-slate-600 whitespace-nowrap" style="white-space: nowrap !important;">75</td>
         <td class="py-2.5 px-3 text-center font-mono font-black text-slate-950 text-sm whitespace-nowrap" style="white-space: nowrap !important;">${item.score}</td>
@@ -22569,6 +22575,39 @@ function _mkHistRow(no, nama, nisn, nis, gender, arrScores, absensi = [0, 0, 0],
   };
 }
 
+// Helper untuk Leger ATS 16 Mapel Kurikulum Merdeka (Akhlak, Aqidah, Hadits, PKN, B_INDO, B_ING, MTK, IPA, IPS, PRAKARYA, PJOK, B_SUNDA, INFORMATIKA, B_ARAB, Fiqih, SKI)
+function _mkHistRow16(no, nama, nisn, nis, gender, arr16, absensi = [0, 0, 0]) {
+  const n = (idx) => (arr16[idx] !== undefined && arr16[idx] !== null ? Number(arr16[idx]) : null);
+  const paiParts = [n(0), n(1), n(2), n(14), n(15)].filter(v => v !== null && !isNaN(v));
+  const paiAvg = paiParts.length > 0 ? Math.round(paiParts.reduce((a, b) => a + b, 0) / paiParts.length) : null;
+  const scores = {
+    PAI: paiAvg,
+    PP: n(3),
+    B_INDO: n(4),
+    B_ING: n(5),
+    MTK: n(6),
+    IPA: n(7),
+    IPS: n(8),
+    SBDP: null,
+    PRAKARYA: n(9),
+    PJOK: n(10),
+    INFORMATIKA: n(12),
+    B_SUNDA: n(11),
+    B_ARAB: n(13)
+  };
+  return {
+    no,
+    nama,
+    nisn: String(nisn),
+    nis: String(nis),
+    gender,
+    scores,
+    scores16: arr16,
+    presensi: { sakit: absensi[0] || 0, izin: absensi[1] || 0, alpa: absensi[2] || 0 },
+    ekskul: {}
+  };
+}
+
 // Dataset Resmi Leger Nilai Rapor TA 2025/2026 Kelas IX (Ganjil & Genap)
 const BUILTIN_HISTORICAL_LEGER_DB = {
   '2025/2026|Ganjil|IX ABU BAKAR': [
@@ -22661,6 +22700,100 @@ const BUILTIN_HISTORICAL_LEGER_DB = {
     _mkHistRow(22, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [92,89,95,90,87,91,89,87,87,88,88,90,90], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
     _mkHistRow(23, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [93,89,97,91,90,94,91,91,92,89,92,88,90], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
     _mkHistRow(24, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [93,89,97,89,91,93,90,90,90,89,92,88,95], [3,0,0], { Pramuka:'SB', Wushu:'SB' })
+  ],
+
+  // =========================================================================
+  // DATASET RESMI LEGER TA 2024/2025 KELAS VIII KHODIJAH (GANJIL, GENAP, ATS 1, ATS 2)
+  // =========================================================================
+  '2024/2025|Ganjil|VIII KHODIJAH': [
+    _mkHistRow(1, 'ALIZA FAIDA NUR AZMI', '0112522587', '232407001', 'P', [87,85,88,91,82,77,84,84,84,85,81,85,83], [0,0,0], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'B' }),
+    _mkHistRow(2, 'ALMIRA SYIFA RAHMADINI', '0117401882', '232407002', 'P', [87,82,88,95,84,77,85,85,85,87,81,83,86], [0,0,0], { Wushu:'SB', 'English Club':'SB', Pramuka:'SB' }),
+    _mkHistRow(3, 'AMIRA FITRI LUTHFIYAH', '0106037899', '242508061', 'P', [87,92,89,80,82,82,75,85,85,87,88,87,77], [0,0,0], { Pramuka:'B' }),
+    _mkHistRow(4, 'ANDI ATHIFA KHANSA TABINA PANGERANG', '0118273422', '232407003', 'P', [90,87,89,94,91,77,93,90,90,88,90,85,89], [1,0,0], { Wushu:'SB', 'English Club':'SB', Pramuka:'SB' }),
+    _mkHistRow(5, 'ANNISA GEMINTANG NOVIANI', '3109536735', '232407004', 'P', [92,88,92,93,98,85,90,90,90,89,89,86,92], [2,3,0], { Wushu:'SB', Basket:'SB', Pramuka:'SB' }),
+    _mkHistRow(6, 'AYESHA ALFIRA RAFANDA', '0117636003', '232407005', 'P', [86,80,89,91,84,77,86,86,86,86,81,85,86], [0,0,0], { Wushu:'SB', Basket:'SB', Pramuka:'SB' }),
+    _mkHistRow(7, 'AYRA FARADINA MUMTAZAH', '0103651480', '232407006', 'P', [84,81,87,82,80,77,82,85,85,83,79,84,84], [3,0,0], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'SB' }),
+    _mkHistRow(8, 'BALQIS SABIAN AISYAH', '0118220425', '232407035', 'P', [88,93,97,85,80,83,84,87,87,85,83,89,79], [1,0,0], { Pramuka:'B' }),
+    _mkHistRow(9, 'CALISTA HUMAIRA NOOR KHAIRANI', '0115212757', '232497997', 'P', [92,89,89,92,91,82,90,88,88,88,84,84,93], [1,0,0], { Wushu:'SB', Basket:'SB', Pramuka:'SB' }),
+    _mkHistRow(10, 'DAFINA ANGGUN KHAIRUNNISA', '0101875317', '232407008', 'P', [93,88,91,95,95,88,90,90,90,87,87,87,94], [0,0,0], { Wushu:'SB', 'English Club':'SB', Pramuka:'SB' }),
+    _mkHistRow(11, 'FATHIAH NUR AMALINA GHASSANI', '0105915404', '232407009', 'P', [89,86,90,93,84,80,85,87,87,84,85,85,93], [2,0,0], { Wushu:'SB', 'English Club':'SB', Pramuka:'SB' }),
+    _mkHistRow(12, 'FEIYAZ SABRINA', '0109433278', '232407010', 'P', [86,83,89,89,80,78,85,87,87,86,82,86,87], [2,0,0], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'SB' }),
+    _mkHistRow(13, 'HAFIZAH AURELIA', '0116593378', '232407026', 'P', [84,94,96,78,82,84,83,82,82,85,83,89,78], [0,0,0], { Pramuka:'B' }),
+    _mkHistRow(14, 'HANA NADIAH', '0102134181', '232407011', 'P', [84,80,86,87,80,77,86,83,83,82,81,85,85], [1,0,1], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'B' }),
+    _mkHistRow(15, 'HAWRA HASINA', '0108019881', '232407039', 'P', [87,92,96,86,79,78,83,81,81,87,82,87,81], [1,1,0], { Pramuka:'B' }),
+    _mkHistRow(16, 'LINZIA KENIVAEL', '0116883089', '232407012', 'P', [86,83,86,90,86,78,85,83,83,83,80,84,85], [0,0,0], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'SB' }),
+    _mkHistRow(17, 'RAEESA AMEERA ALSHAN', '0105697995', '232407013', 'P', [84,79,92,94,79,77,82,85,85,84,81,82,85], [0,3,0], { Wushu:'SB', 'English Club':'SB', Pramuka:'SB' }),
+    _mkHistRow(18, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [88,81,91,96,80,80,87,82,82,84,79,84,87], [0,0,0], { Wushu:'SB', 'English Club':'SB', Pramuka:'SB' }),
+    _mkHistRow(19, 'ZAHRA TALITA DZAKIRA', '0111353053', '232407033', 'P', [81,78,84,92,83,76,80,83,83,83,84,82,85], [5,5,0], { Wushu:'B', Pramuka:'B' }),
+    _mkHistRow(20, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [91,88,89,96,84,78,92,88,88,84,85,86,84], [0,0,0], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'SB' }),
+    _mkHistRow(21, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [89,87,89,93,84,78,86,84,84,88,81,86,86], [3,0,0], { Wushu:'SB', Pramuka:'SB', 'Design Grafis':'SB' })
+  ],
+
+  '2024/2025|Genap|VIII KHODIJAH': [
+    _mkHistRow(1, 'ALIZA FAIDA NUR AZMI', '0112522587', '232407001', 'P', [89,83,88,84,82,85,86,88,88,88,85,86,87], [0,1,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'B' }),
+    _mkHistRow(2, 'ALMIRA SYIFA RAHMADINI', '0117401882', '232407002', 'P', [87,85,90,92,85,88,85,88,88,87,88,84,88], [1,0,0], { 'English Club':'SB', Pramuka:'B', Wushu:'B' }),
+    _mkHistRow(3, 'AMIRA FITRI LUTHFIYAH', '0106037899', '242508061', 'P', [89,86,88,84,86,86,85,87,87,85,83,85,86], [0,1,0], { Wushu:'B', Tahfidz:'SB' }),
+    _mkHistRow(4, 'ANDI ATHIFA KHANSA TABINA PANGERANG', '0118273422', '232407003', 'P', [92,84,92,80,85,90,89,91,91,90,87,88,90], [0,0,0], { 'English Club':'SB', Pramuka:'B', Wushu:'B' }),
+    _mkHistRow(5, 'ANNISA GEMINTANG NOVIANI', '3109536735', '232407004', 'P', [92,89,92,95,98,92,91,90,90,90,89,90,90], [0,0,0], { Pramuka:'B', Wushu:'B', Basket:'SB' }),
+    _mkHistRow(6, 'AYESHA ALFIRA RAFANDA', '0117636003', '232407005', 'P', [89,85,90,83,84,88,86,88,88,89,85,88,89], [0,0,0], { Pramuka:'B', Wushu:'B', Basket:'SB' }),
+    _mkHistRow(7, 'AYRA FARADINA MUMTAZAH', '0103651480', '232407006', 'P', [84,85,85,80,81,80,82,90,90,85,84,82,86], [3,0,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'B' }),
+    _mkHistRow(8, 'BALQIS SABIAN AISYAH', '0118220425', '232407035', 'P', [89,88,84,84,82,83,86,87,87,89,88,87,90], [0,0,0], { Tahfidz:'SB' }),
+    _mkHistRow(9, 'CALISTA HUMAIRA NOOR KHAIRANI', '0115212757', '232497997', 'P', [91,84,90,93,92,91,91,90,90,90,90,86,90], [1,0,0], { Pramuka:'B', Wushu:'B', Basket:'SB' }),
+    _mkHistRow(10, 'DAFINA ANGGUN KHAIRUNNISA', '0101875317', '232407008', 'P', [92,88,92,94,95,93,90,92,92,89,91,89,90], [0,1,0], { 'English Club':'SB', Pramuka:'B', Wushu:'B' }),
+    _mkHistRow(11, 'DHIRA QURROTA AYUN', '0102480509', '242507040', 'P', [79,80,81,78,79,79,77,77,77,81,79,80,80], [0,0,0], { Tahfidz:'B' }),
+    _mkHistRow(12, 'FATHIAH NUR AMALINA GHASSANI', '0105915404', '232407009', 'P', [89,83,90,94,84,91,90,92,92,88,88,85,88], [1,0,0], { 'English Club':'SB', Pramuka:'B' }),
+    _mkHistRow(13, 'FEIYAZ SABRINA', '0109433278', '232407010', 'P', [87,82,86,88,82,81,85,89,89,88,88,87,88], [0,0,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'SB' }),
+    _mkHistRow(14, 'HAFIZAH AURELIA', '0116593378', '232407026', 'P', [85,85,85,81,83,84,85,82,82,85,83,85,85], [0,0,0], { Tahfidz:'B' }),
+    _mkHistRow(15, 'HAFSHAH KHOERIYAH', '3105958414', '232407038', 'P', [87,85,86,84,82,83,null,83,83,85,85,87,83], [0,0,0], { Tahfidz:'SB' }),
+    _mkHistRow(16, 'HANA NADIAH', '0102134181', '232407011', 'P', [85,81,88,83,82,80,85,86,86,87,84,85,87], [2,0,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'B' }),
+    _mkHistRow(17, 'HAWRA HASINA', '0108019881', '232407039', 'P', [85,82,83,78,81,81,80,81,81,82,80,79,89], [0,0,0], { Tahfidz:'SB' }),
+    _mkHistRow(18, 'LINZIA KENIVAEL', '0116883089', '232407012', 'P', [88,86,87,80,86,88,89,90,90,87,88,87,87], [0,0,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'SB' }),
+    _mkHistRow(19, 'NURIN NAJWA', '0101713281', '232408047', 'P', [82,82,83,79,81,82,83,82,82,83,81,82,82], [0,0,0], { Tahfidz:'SB' }),
+    _mkHistRow(20, 'RAEESA AMEERA ALSHAN', '0105697995', '232407013', 'P', [85,81,87,92,81,86,80,87,87,87,84,83,86], [0,0,0], { 'English Club':'SB', Pramuka:'B', Wushu:'B' }),
+    _mkHistRow(21, 'SHOFIYYAH', '3116279407', '232407033', 'P', [94,93,91,86,86,86,89,91,91,91,85,88,97], [0,0,0], { Tahfidz:'SB' }),
+    _mkHistRow(22, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [88,87,89,91,83,89,87,89,89,88,85,88,89], [0,0,0], { 'English Club':'SB', Pramuka:'B', Wushu:'B' }),
+    _mkHistRow(23, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [91,88,89,95,85,88,89,89,89,87,89,87,88], [0,0,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'SB' }),
+    _mkHistRow(24, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [91,83,88,90,84,86,88,88,88,87,89,86,89], [3,0,0], { Pramuka:'B', Wushu:'B', 'Design Grafis':'SB' })
+  ],
+
+  '2024/2025|Tengah Semester 1|VIII KHODIJAH': [
+    _mkHistRow16(1, 'ALIZA FAIDA NUR AZMI', '0112522587', '232407001', 'P', [78,81,85,89,89,85,77,83,87,84,78,85,80,75,93,88], [0,1,0]),
+    _mkHistRow16(2, 'ALMIRA SYIFA RAHMADINI', '0117401882', '232407002', 'P', [85,83,91,84,88,92,80,81,88,86,81,84,82,82,85,85], [0,0,0]),
+    _mkHistRow16(3, 'ANDI ATHIFA KHANSA TABINA PANGERANG', '0118273422', '232407003', 'P', [86,86,92,90,89,90,86,79,90,91,84,85,91,86,90,92], [1,0,0]),
+    _mkHistRow16(4, 'ANNISA GEMINTANG NOVIANI', '3109536735', '232407004', 'P', [88,87,94,88,92,89,99,80,92,91,85,84,90,93,93,92], [3,0,0]),
+    _mkHistRow16(5, 'AYESHA ALFIRA RAFANDA', '0117636003', '232407005', 'P', [87,80,92,85,89,86,77,77,87,86,81,85,82,78,80,80], [0,0,0]),
+    _mkHistRow16(6, 'AYRA FARADINA MUMTAZAH', '0103651480', '232407006', 'P', [82,79,87,84,88,75,79,77,82,85,77,84,80,75,79,79], [2,0,0]),
+    _mkHistRow16(7, 'CALISTA HUMAIRA NOOR KHAIRANI', '0115212757', '232407007', 'P', [86,83,96,93,88,88,91,78,88,90,84,84,85,96,95,88], [0,0,0]),
+    _mkHistRow16(8, 'DAFINA ANGGUN KHAIRUNNISA', '0101875317', '232407008', 'P', [86,90,95,93,90,92,95,90,92,91,80,84,87,94,93,92], [0,0,0]),
+    _mkHistRow16(9, 'FATHIAH NUR AMALINA GHASSANI', '0105915404', '232407009', 'P', [85,84,88,87,87,89,80,80,88,87,76,85,86,94,86,81], [0,0,0]),
+    _mkHistRow16(10, 'FEIYAZ SABRINA', '0109433278', '232407010', 'P', [86,82,89,86,90,84,76,78,87,89,81,85,80,88,83,83], [1,0,0]),
+    _mkHistRow16(11, 'HANA NADIAH', '0102134181', '232407011', 'P', [89,82,85,86,88,77,76,84,89,80,77,85,80,81,76,76], [2,0,1]),
+    _mkHistRow16(12, 'LINZIA KENIVAEL', '0116883089', '232407012', 'P', [83,84,93,89,87,87,84,82,86,81,77,84,78,80,79,80], [1,0,0]),
+    _mkHistRow16(13, 'RAEESA AMEERA ALSHAN', '0105697995', '232407013', 'P', [82,82,89,83,94,93,76,77,82,87,77,85,82,73,77,77], [0,2,0]),
+    _mkHistRow16(14, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [77,86,92,84,89,94,76,81,88,81,76,84,76,87,86,88], [1,0,0]),
+    _mkHistRow16(15, 'ZAHRA TALITA DZAKIRA', '0111353053', '171701042', 'P', [78,76,77,82,85,94,84,76,80,82,75,84,84,76,75,75], [50,0,0]),
+    _mkHistRow16(16, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [82,84,90,90,87,94,78,80,93,89,77,85,85,76,97,98], [0,0,0]),
+    _mkHistRow16(17, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [79,80,91,89,89,90,80,78,89,82,82,85,77,76,92,90], [0,0,0])
+  ],
+
+  '2024/2025|Tengah Semester 2|VIII KHODIJAH': [
+    _mkHistRow16(1, 'ALIZA FAIDA NUR AZMI', '0112522587', '232407001', 'P', [92,86,88,83,90,87,81,84,87,89,86,81,84,86,90,90], [1,0,0]),
+    _mkHistRow16(2, 'ALMIRA SYIFA RAHMADINI', '0117401882', '232407002', 'P', [91,87,92,82,90,85,82,83,86,89,85,78,88,89,88,80], [0,1,0]),
+    _mkHistRow16(3, 'ANDI ATHIFA KHANSA TABINA PANGERANG', '0118273422', '232407003', 'P', [89,92,93,85,91,91,85,88,90,91,88,82,86,90,90,93], [2,0,0]),
+    _mkHistRow16(4, 'ANNISA GEMINTANG NOVIANI', '3109536735', '232407004', 'P', [89,92,93,90,92,96,96,91,88,90,89,85,89,92,96,90], [0,0,0]),
+    _mkHistRow16(5, 'AYESHA ALFIRA RAFANDA', '0117636003', '232407005', 'P', [90,92,92,84,89,92,81,89,87,88,89,84,83,90,90,87], [0,0,0]),
+    _mkHistRow16(6, 'AYRA FARADINA MUMTAZAH', '0103651480', '232407006', 'P', [86,81,89,85,87,71,76,77,80,89,86,79,82,76,77,76], [5,0,0]),
+    _mkHistRow16(7, 'CALISTA HUMAIRA NOOR KHAIRANI', '0115212757', '232407007', 'P', [85,95,94,83,88,91,95,85,91,90,87,81,90,93,90,90], [1,0,0]),
+    _mkHistRow16(8, 'DAFINA ANGGUN KHAIRUNNISA', '0101875317', '232407008', 'P', [89,90,94,89,90,91,93,90,89,92,88,85,92,92,93,92], [1,0,0]),
+    _mkHistRow16(9, 'FATHIAH NUR AMALINA GHASSANI', '0105915404', '232407009', 'P', [88,90,92,84,84,98,83,89,88,92,86,84,90,89,83,90], [0,0,0]),
+    _mkHistRow16(10, 'FEIYAZ SABRINA', '0109433278', '232407010', 'P', [84,86,90,81,85,91,80,80,86,89,86,83,88,88,83,80], [1,0,0]),
+    _mkHistRow16(11, 'HANA NADIAH', '0102134181', '232407011', 'P', [87,83,89,80,89,79,76,80,84,87,85,81,81,86,78,76], [1,0,0]),
+    _mkHistRow16(12, 'LINZIA KENIVAEL', '0116883089', '232407012', 'P', [87,94,93,85,86,84,84,86,89,90,86,83,86,88,84,83], [0,0,0]),
+    _mkHistRow16(13, 'RAEESA AMEERA ALSHAN', '0105697995', '232407013', 'P', [83,80,89,82,83,94,76,84,80,87,86,79,82,79,78,77], [0,0,0]),
+    _mkHistRow16(14, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [86,85,93,85,85,83,79,80,86,89,87,85,83,88,83,86], [0,0,0]),
+    _mkHistRow16(15, 'ZAHRA TALITA DZAKIRA', '0111353053', '171701042', 'P', [83,null,null,null,null,0,null,null,null,null,null,null,null,83,null,null], [5,0,0]),
+    _mkHistRow16(16, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [87,95,91,87,87,97,82,87,90,90,86,84,91,87,95,96], [0,0,0]),
+    _mkHistRow16(17, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [88,94,92,83,86,89,81,86,89,88,86,83,88,91,93,94], [2,1,0])
   ]
 };
 
@@ -22681,7 +22814,9 @@ function getMergedHistoricalLegerDB() {
 
 function normalizeSemesterForHistory(sem) {
   const s = String(sem || '').toLowerCase();
-  if (s.includes('genap') || s.includes('semester 2') || s.includes('2')) return 'Genap';
+  if (s.includes('tengah semester 2') || s.includes('ats 2') || s.includes('ats2')) return 'Tengah Semester 2';
+  if (s.includes('tengah semester 1') || s.includes('ats 1') || s.includes('ats1')) return 'Tengah Semester 1';
+  if (s.includes('genap') || s.includes('akhir semester 2') || s.includes('semester 2')) return 'Genap';
   return 'Ganjil';
 }
 
@@ -22816,9 +22951,12 @@ let lastKomparasiResult = null;
  */
 function getUnifiedLegerPeriodDataset(ta, sem, kelasScope) {
   const db = getMergedHistoricalLegerDB();
-  const targetClasses = kelasScope === 'SEMUA_IX'
-    ? ['IX ABU BAKAR', 'IX UMMU SALAMAH']
-    : [kelasScope];
+  let targetClasses = [kelasScope];
+  if (kelasScope === 'SEMUA_IX') {
+    targetClasses = ['IX ABU BAKAR', 'IX UMMU SALAMAH'];
+  } else if (kelasScope === 'LINTAS_AKHWAT_8_9') {
+    targetClasses = ta === '2024/2025' ? ['VIII KHODIJAH'] : ['IX UMMU SALAMAH'];
+  }
 
   const allStudents = [];
 
@@ -22980,22 +23118,38 @@ function applyKomparasiPreset(presetKey) {
   const semA = document.getElementById('komp-sem-a');
   const taB = document.getElementById('komp-ta-b');
   const semB = document.getElementById('komp-sem-b');
+  const kEl = document.getElementById('komp-kelas');
 
   if (presetKey === '2526_ganjil_vs_genap') {
     if (taA) taA.value = '2025/2026';
     if (semA) semA.value = 'Ganjil';
     if (taB) taB.value = '2025/2026';
     if (semB) semB.value = 'Genap';
+    if (kEl) kEl.value = 'SEMUA_IX';
+  } else if (presetKey === '2425_viii_khodijah_gg') {
+    if (taA) taA.value = '2024/2025';
+    if (semA) semA.value = 'Ganjil';
+    if (taB) taB.value = '2024/2025';
+    if (semB) semB.value = 'Genap';
+    if (kEl) kEl.value = 'VIII KHODIJAH';
+  } else if (presetKey === 'lintas_akhwat_8_ke_9') {
+    if (taA) taA.value = '2024/2025';
+    if (semA) semA.value = 'Genap';
+    if (taB) taB.value = '2025/2026';
+    if (semB) semB.value = 'Genap';
+    if (kEl) kEl.value = 'LINTAS_AKHWAT_8_9';
   } else if (presetKey === '2526_genap_vs_2627') {
     if (taA) taA.value = '2025/2026';
     if (semA) semA.value = 'Genap';
     if (taB) taB.value = '2026/2027';
     if (semB) semB.value = 'Tengah Semester 1';
+    if (kEl) kEl.value = 'SEMUA_IX';
   } else if (presetKey === '2526_ganjil_vs_2627') {
     if (taA) taA.value = '2025/2026';
     if (semA) semA.value = 'Ganjil';
     if (taB) taB.value = '2026/2027';
     if (semB) semB.value = 'Tengah Semester 1';
+    if (kEl) kEl.value = 'SEMUA_IX';
   }
 
   document.querySelectorAll('.komp-preset-btn').forEach(btn => {
@@ -23003,6 +23157,8 @@ function applyKomparasiPreset(presetKey) {
   });
   const activeMap = {
     '2526_ganjil_vs_genap': 'preset-btn-2526-gg',
+    '2425_viii_khodijah_gg': 'preset-btn-2425-viii-gg',
+    'lintas_akhwat_8_ke_9': 'preset-btn-lintas-8-9',
     '2526_genap_vs_2627': 'preset-btn-2526-2627',
     '2526_ganjil_vs_2627': 'preset-btn-2526g-2627'
   };
@@ -23399,14 +23555,14 @@ function renderKomparasiRombelCards(taA, semA, taB, semB) {
   const container = document.getElementById('komp-rombel-cards-container');
   if (!container) return;
 
-  const rombels = ['IX ABU BAKAR', 'IX UMMU SALAMAH'];
+  const rombels = ['IX ABU BAKAR', 'IX UMMU SALAMAH', 'VIII KHODIJAH'];
   container.innerHTML = rombels.map(cls => {
     const dA = getUnifiedLegerPeriodDataset(taA, semA, cls);
     const dB = getUnifiedLegerPeriodDataset(taB, semB, cls);
     const diff = (dA.overallAvg !== null && dB.overallAvg !== null) ? Number((dB.overallAvg - dA.overallAvg).toFixed(2)) : null;
     const topA = dA.students.find(s => s.rank === 1);
     const topB = dB.students.find(s => s.rank === 1);
-    const isIkhwan = cls.includes('ABU BAKAR');
+    const isIkhwan = cls.includes('ABU BAKAR') || cls.includes('UMAR') || cls.includes('UTSMAN');
 
     return `
       <div class="p-4 rounded-2xl border ${isIkhwan ? 'border-blue-200 bg-blue-50/30' : 'border-emerald-200 bg-emerald-50/30'} space-y-3">
