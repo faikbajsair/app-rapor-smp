@@ -1,0 +1,1081 @@
+<script>
+// ============================================================================
+// MODUL DATA HISTORIS LEGER TA 2025/2026 & LAPORAN KOMPARASI LEGER PER TAHUN AJARAN
+// ============================================================================
+
+const KOMPARASI_MAPEL_CONFIG = [
+  { key: 'PAI', abbr: 'PAI', name: 'Pendidikan Agama Islam & Budi Pekerti', kkm: 75, map2627: ['Akidah', 'Akhlak', 'Hadits', 'Fikih', 'SKI'] },
+  { key: 'PP', abbr: 'PPKn', name: 'Pendidikan Pancasila', kkm: 75, map2627: ['Pendidikan Pancasila'] },
+  { key: 'B_INDO', abbr: 'B.Indo', name: 'Bahasa Indonesia', kkm: 75, map2627: ['Bahasa Indonesia'] },
+  { key: 'B_ING', abbr: 'B.Ing', name: 'Bahasa Inggris', kkm: 75, map2627: ['Bahasa Inggris'] },
+  { key: 'MTK', abbr: 'MTK', name: 'Matematika (Umum)', kkm: 75, map2627: ['Matematika'] },
+  { key: 'IPA', abbr: 'IPA', name: 'Ilmu Pengetahuan Alam (IPA)', kkm: 75, map2627: ['Ilmu Pengetahuan Alam'] },
+  { key: 'IPS', abbr: 'IPS', name: 'Ilmu Pengetahuan Sosial (IPS)', kkm: 75, map2627: ['Ilmu Pengetahuan Sosial'] },
+  { key: 'SBDP', abbr: 'SBDP', name: 'Seni, Budaya dan Prakarya', kkm: 75, map2627: [] },
+  { key: 'PRAKARYA', abbr: 'Prakarya', name: 'Prakarya', kkm: 75, map2627: ['Prakarya'] },
+  { key: 'PJOK', abbr: 'PJOK', name: 'Pendidikan Jasmani, Olahraga & Kesehatan', kkm: 75, map2627: ['Pendidikan Jasmani, Olahraga, dan Kesehatan'] },
+  { key: 'INFORMATIKA', abbr: 'Inf', name: 'Informatika', kkm: 75, map2627: ['Informatika'] },
+  { key: 'B_SUNDA', abbr: 'B.Sunda', name: 'Bahasa Sunda', kkm: 75, map2627: ['Bahasa Sunda'] },
+  { key: 'B_ARAB', abbr: 'B.Arab', name: 'Bahasa Arab', kkm: 75, map2627: ['Bahasa Arab'] }
+];
+
+const HIST_MAPEL_KEYS = ['PAI', 'PP', 'B_INDO', 'B_ING', 'MTK', 'IPA', 'IPS', 'SBDP', 'PRAKARYA', 'PJOK', 'INFORMATIKA', 'B_SUNDA', 'B_ARAB'];
+
+function _mkHistRow(no, nama, nisn, nis, gender, arrScores, absensi = [0, 0, 0], ekskul = {}) {
+  const scores = {};
+  HIST_MAPEL_KEYS.forEach((k, idx) => {
+    scores[k] = arrScores[idx] !== undefined && arrScores[idx] !== null ? Number(arrScores[idx]) : null;
+  });
+  return {
+    no,
+    nama,
+    nisn: String(nisn),
+    nis: String(nis),
+    gender,
+    scores,
+    presensi: { sakit: absensi[0] || 0, izin: absensi[1] || 0, alpa: absensi[2] || 0 },
+    ekskul
+  };
+}
+
+// Dataset Resmi Leger Nilai Rapor TA 2025/2026 Kelas IX (Ganjil & Genap)
+const BUILTIN_HISTORICAL_LEGER_DB = {
+  '2025/2026|Ganjil|IX ABU BAKAR': [
+    _mkHistRow(1, 'AHMAD YAZID ILMANY RAMADHAN', '0113408257', '232407021', 'L', [87,87,91,81,85,84,88,85,85,87,87,89,80], [0,2,0], { Wushu:'B', Pramuka:'SB', Futsal:'B' }),
+    _mkHistRow(2, 'AL AZIZ BENZAVEIRO SUNARYO', '0116425792', '232407020', 'L', [88,88,93,83,90,85,93,88,88,87,89,88,80], [1,2,0], { Wushu:'B', Pramuka:'SB', Basket:'SB' }),
+    _mkHistRow(3, 'ALWAN IBRAHIM', '0113811055', '232407051', 'L', [85,83,86,80,80,80,86,85,85,89,85,86,79], [2,2,0], { Wushu:'B', Pramuka:'SB', Futsal:'B' }),
+    _mkHistRow(4, 'AZKA DWI ABDHUL GHANIY', '0114838409', '232407057', 'L', [86,89,87,88,90,87,94,87,87,86,87,88,80], [0,1,0], { Wushu:'B', Pramuka:'SB', Basket:'SB' }),
+    _mkHistRow(5, 'DZAKI AQEELA ALIFANDRA', '0118589769', '232407019', 'L', [88,88,90,88,89,82,86,87,87,86,86,84,88], [2,1,0], { Wushu:'B', Pramuka:'SB', Basket:'SB' }),
+    _mkHistRow(6, 'FARHAN PUTRA NOVRIANSYAH', '0113915620', '232407023', 'L', [88,86,89,82,92,90,94,86,86,88,91,87,93], [1,0,0], { Wushu:'B', Pramuka:'SB', Futsal:'B' }),
+    _mkHistRow(7, 'GHAISAN FARRELLUZ SUKARNO', '0118560424', '232407024', 'L', [90,88,91,92,88,86,95,89,89,88,89,92,91], [0,3,0], { Wushu:'B', Pramuka:'SB', Basket:'SB' }),
+    _mkHistRow(8, 'GIBRAN ARGA PUTRAKU', '0119042818', '232407018', 'L', [91,84,88,90,87,87,95,87,87,91,87,91,93], [0,0,0], { Wushu:'B', Pramuka:'SB', Futsal:'SB' }),
+    _mkHistRow(9, 'LUTHFI FAEYZA SATRIOPUTRA', '0107305756', '232407032', 'L', [88,85,94,87,95,87,93,88,88,87,89,88,90], [0,3,0], { Wushu:'B', Pramuka:'SB', Futsal:'SB' }),
+    _mkHistRow(10, 'MOHAMAD MIRZA RADITYA', '0108446122', '242507041', 'L', [84,87,91,80,81,82,85,89,89,90,86,82,80], [2,1,0], { Wushu:'B', Pramuka:'SB', Futsal:'B' }),
+    _mkHistRow(11, 'MUHAMMAD ALFAJRI', '0113743973', '232407022', 'L', [90,87,90,82,84,84,86,87,87,84,83,76,79], [0,0,0], { Wushu:'B', Pramuka:'SB', Basket:'B' }),
+    _mkHistRow(12, 'NADHIF SYAFWAN RIFAAT', '0103456069', '232407058', 'L', [88,82,89,80,83,80,86,85,85,85,86,81,80], [1,2,0], { Wushu:'B', Pramuka:'SB', Basket:'B' })
+  ],
+
+  '2025/2026|Genap|IX ABU BAKAR': [
+    _mkHistRow(1, 'AHMAD YAZID ILMANY RAMADHAN', '0113408257', '232407021', 'L', [88,86,90,84,89,88,87,83,83,84,84,88,88], [0,2,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(2, 'AL AZIZ BENZAVEIRO SUNARYO', '0116425792', '232407020', 'L', [87,89,89,88,89,87,91,90,90,89,84,85,88], [0,2,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(3, 'ALWAN IBRAHIM', '0113811055', '232407051', 'L', [86,85,85,80,80,82,84,87,87,89,82,90,88], [1,3,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(4, 'AZKA DWI ABDHUL GHANIY', '0114838409', '232407057', 'L', [90,86,87,86,90,90,90,93,93,89,87,89,90], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(5, 'AZZAM AL AQSO', '0108619745', '232407031', 'L', [87,85,85,83,81,80,84,84,84,85,86,82,88], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(6, 'DZAKI AQEELA ALIFANDRA', '0118589769', '232407019', 'L', [91,90,87,88,85,87,87,86,86,89,84,90,93], [0,1,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(7, 'FARHAN PUTRA NOVRIANSYAH', '0113915620', '232407023', 'L', [94,93,95,83,95,91,93,87,87,91,87,91,96], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(8, 'GHAISAN FARRELLUZ SUKARNO', '0118560424', '232407024', 'L', [93,93,91,92,90,90,94,92,92,90,84,92,96], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(9, 'GIBRAN ARGA PUTRAKU', '0119042818', '232407018', 'L', [91,90,95,91,88,90,91,91,91,89,85,89,96], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(10, 'IBNU RAFFASYA', '3113456191', '242507052', 'L', [78,81,81,81,78,80,81,82,82,82,82,79,80], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(11, 'LUQMAN ABDILLAH', '0117409732', '232407040', 'L', [94,92,91,90,86,85,91,89,89,91,91,85,94], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(12, 'LUTHFI FAEYZA SATRIOPUTRA', '0107305756', '232407032', 'L', [95,93,93,90,91,92,94,88,88,91,88,91,96], [0,1,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(13, 'MOHAMAD MIRZA RADITYA', '0108446122', '242507041', 'L', [88,88,92,83,83,83,85,87,87,88,87,91,88], [1,1,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(14, 'MUFLIHUDDIN THAHIR', '0106191170', '232407041', 'L', [92,87,85,85,81,80,87,84,84,88,87,82,92], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(15, 'MUHAMMAD ALFAJRI', '0113743973', '232407022', 'L', [88,88,85,83,85,82,84,88,88,89,79,86,88], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(16, 'MUHAMMAD WILDANU JAHFAL ROSYAD', '3105194963', '232407043', 'L', [78,79,78,78,76,76,79,78,78,79,79,77,78], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(17, 'NADHIF SHAFWAN RIFAAT', '0103456069', '232407058', 'L', [89,89,93,84,84,82,87,92,92,87,84,88,88], [0,2,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(18, 'RAFA ABQARI AZZAM', '0113946660', '232407048', 'L', [77,80,81,78,78,78,80,80,80,80,80,77,79], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(19, 'RAFA WAHYUDIANTO', '3109976147', '242507055A', 'L', [79,78,79,78,79,78,78,79,79,81,79,79,78], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(20, 'YAZID IBNU NURDIN', '3107968319', '232407034', 'L', [79,79,79,80,77,78,80,82,80,82,80,79,80], [0,0,0], { Pramuka:'B', Wushu:'SB' })
+  ],
+
+  '2025/2026|Ganjil|IX UMMU SALAMAH': [
+    _mkHistRow(1, 'ALIZA FAIDA NUR AZMI', '0112522587', '232407001', 'P', [91,85,89,86,85,85,89,88,88,84,89,88,80], [1,0,0], { Wushu:'B', Pramuka:'SB', 'Design Grafis':'B' }),
+    _mkHistRow(2, 'ALMIRA SYIFA RAHMADINI', '0117401882', '232407002', 'P', [89,84,92,88,87,83,87,88,88,85,85,86,81], [3,0,0], { Wushu:'B', Pramuka:'SB', 'English Club':'SB' }),
+    _mkHistRow(3, 'AMIRA FITRI LUTHFIYAH', '0106037899', '242508061', 'P', [88,84,91,84,84,81,89,87,87,83,88,86,88], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(4, 'ANDI ATHIFA KHANSA TABINA PANGERANG', '0118273422', '232407003', 'P', [92,86,91,88,92,86,92,90,90,85,91,87,90], [2,0,0], { Wushu:'B', Pramuka:'SB', Panahan:'SB' }),
+    _mkHistRow(5, 'ANNISA GEMINTANG NOVIANI', '3109536735', '232407004', 'P', [95,89,90,90,97,91,92,91,91,88,91,91,96], [1,1,0], { Wushu:'B', Pramuka:'SB', Basket:'SB' }),
+    _mkHistRow(6, 'AYESHA ALFIRA RAFANDA', '0117636003', '232407005', 'P', [89,87,90,86,86,86,90,89,89,86,85,86,83], [0,0,0], { Wushu:'B', Pramuka:'SB', Basket:'SB' }),
+    _mkHistRow(7, 'AYRA FARADINA MUMTAZAH', '0103651480', '232407006', 'P', [86,83,83,80,82,82,84,88,88,79,81,79,79], [3,0,0], { Wushu:'B', Pramuka:'SB', 'Design Grafis':'B' }),
+    _mkHistRow(8, 'BALQIS SABIAN AISYAH', '0118220425', '232407035', 'P', [94,86,95,86,86,81,89,85,85,85,87,89,94], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(9, 'CALISTA HUMAIRA NOOR KHAIRANI', '0115212757', '232497997', 'P', [95,89,93,89,95,91,93,89,89,87,94,87,98], [2,0,0], { Wushu:'B', Pramuka:'SB', Panahan:'SB' }),
+    _mkHistRow(10, 'DAFINA ANGGUN KHAIRUNNISA', '0101875317', '232407008', 'P', [93,85,91,92,90,91,91,90,90,87,94,91,97], [0,0,0], { Wushu:'B', Pramuka:'SB', 'English Club':'SB' }),
+    _mkHistRow(11, 'DHIRA QURROTA AYUN', '0102480509', '242507049', 'P', [75,79,79,77,77,77,79,79,79,77,78,81,75], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(12, 'FATHIAH NUR AMALINA GHASSANI', '0105915404', '232407009', 'P', [92,90,91,92,90,85,88,87,87,89,88,92,90], [2,0,0], { Wushu:'B', Pramuka:'SB', 'English Club':'SB' }),
+    _mkHistRow(13, 'FEIYAZ SABRINA', '0109433278', '232407010', 'P', [90,88,92,91,85,84,87,88,88,84,86,87,80], [1,1,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(14, 'HAFIZAH AURELIA', '0116593378', '232407026', 'P', [94,90,91,83,83,81,86,86,86,81,87,85,94], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(15, 'HAFSHAH KHOERIYAH', '3105958414', '232407038', 'P', [81,87,86,82,82,79,84,86,86,81,84,85,81], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(16, 'HANA NADIAH', '0102134181', '232407011', 'P', [85,86,87,81,82,81,84,87,87,81,83,85,79], [2,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(17, 'HAWRA HASINA', '0108019881', '232407039', 'P', [85,85,89,82,82,79,84,88,88,80,84,85,85], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(18, 'LINZIA KENIVAEL', '0116883089', '232407012', 'P', [88,86,92,83,86,84,89,89,89,83,85,87,80], [0,0,0], { Wushu:'B', Pramuka:'SB', 'English Club':'SB', 'Design Grafis':'B' }),
+    _mkHistRow(19, 'NURIN NAJWA', '0101713281', '232408047', 'P', [84,85,87,82,82,79,85,86,86,81,84,83,84], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(20, 'RAEESA AMEERA ALSHAN', '0105697995', '232407013', 'P', [88,85,87,87,83,84,85,87,87,88,86,83,80], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(21, 'SHOFIYYAH', '3116279407', '232407033', 'P', [96,90,96,90,90,82,92,92,92,81,81,87,96], [0,0,0], { Wushu:'B', Pramuka:'SB' }),
+    _mkHistRow(22, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [92,87,88,89,83,85,89,87,87,85,86,86,88], [1,0,0], { Wushu:'B', Pramuka:'SB', 'English Club':'SB' }),
+    _mkHistRow(23, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [93,87,89,90,87,85,91,84,84,87,86,88,88], [1,0,0], { Wushu:'B', Pramuka:'SB', 'Design Grafis':'B' }),
+    _mkHistRow(24, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [93,86,88,86,86,87,87,88,88,87,89,86,93], [3,0,0], { Wushu:'B', Pramuka:'SB', 'Design Grafis':'B' })
+  ],
+
+  '2025/2026|Genap|IX UMMU SALAMAH': [
+    _mkHistRow(1, 'ALIZA FAIDA NUR AZMI', '0112522587', '232407001', 'P', [91,90,90,91,86,88,88,88,88,89,91,89,90], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(2, 'ALMIRA SYIFA RAHMADINI', '0117401882', '232407002', 'P', [91,90,96,90,88,88,87,89,89,88,90,91,88], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(3, 'AMIRA FITRI LUTHFIYAH', '0106037899', '242508061', 'P', [80,79,83,82,80,82,80,80,80,82,79,82,78], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(4, 'ANDI ATHIFA KHANSA TABINA PANGERANG', '0118273422', '232407003', 'P', [93,89,96,90,91,92,91,88,88,92,92,93,93], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(5, 'ANNISA GEMINTANG NOVIANI', '3109536735', '232407004', 'P', [95,90,97,91,96,93,94,88,88,92,93,95,96], [0,3,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(6, 'AYESHA ALFIRA RAFANDA', '0117636003', '232407005', 'P', [93,89,94,90,88,88,91,86,86,91,91,92,90], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(7, 'AYRA FARADINA MUMTAZAH', '0103651480', '232407006', 'P', [87,84,87,80,82,81,84,84,84,88,88,86,88], [2,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(8, 'BALQIS SABIAN AISYAH', '0118220425', '232407035', 'P', [90,86,85,86,81,79,85,85,85,86,87,82,90], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(9, 'CALISTA HUMAIRA NOOR KHAIRANI', '0115212757', '232497997', 'P', [96,92,97,91,95,92,95,91,91,92,93,92,96], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(10, 'DAFINA ANGGUN KHAIRUNNISA', '0101875317', '232407008', 'P', [95,93,94,94,94,93,95,90,90,93,93,91,96], [2,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(11, 'DHIRA QURROTA AYUN', '0102480509', '242507049', 'P', [79,80,79,78,77,77,79,79,79,80,80,78,79], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(12, 'FATHIAH NUR AMALINA GHASSANI', '0105915404', '232407009', 'P', [93,89,97,95,92,92,91,88,88,91,92,89,96], [3,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(13, 'FEIYAZ SABRINA', '0109433278', '232407010', 'P', [89,89,91,95,85,88,89,90,90,88,93,87,90], [1,0,0], { Wushu:'SB' }),
+    _mkHistRow(14, 'HAFIZAH AURELIA', '0116593378', '232407026', 'P', [80,79,84,82,80,79,80,79,79,81,79,81,79], [0,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(15, 'HAFSHAH KHOERIYAH', '3105958414', '232407038', 'P', [82,80,83,83,80,79,83,84,84,84,84,81,84], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(16, 'HANA NADIAH', '0102134181', '232407011', 'P', [86,87,87,85,84,83,85,85,85,84,91,84,88], [3,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(17, 'HAWRA HASINA', '0108019881', '232407039', 'P', [89,85,84,83,80,80,85,83,83,85,85,83,90], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(18, 'LINZIA KENIVAEL', '0116883089', '232407012', 'P', [89,93,93,87,89,87,89,87,87,88,90,89,88], [2,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(19, 'NURIN NAJWA', '0101713281', '232408047', 'P', [85,86,86,80,79,79,85,85,85,86,83,81,82], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(20, 'RAEESA AMEERA ALSHAN', '0105697995', '232407013', 'P', [91,82,89,90,85,88,85,87,87,89,90,89,88], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(21, 'SHOFIYYAH', '3116279407', '232407033', 'P', [95,90,90,89,84,85,90,87,87,90,90,84,97], [0,0,0], { Pramuka:'B', Wushu:'SB' }),
+    _mkHistRow(22, 'ZAHRA RIZQI SYAHBANIA', '3117690947', '232407014', 'P', [92,89,95,90,87,91,89,87,87,88,88,90,90], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(23, 'ZAMEENA SARAH QANITA', '0111672076', '232407015', 'P', [93,89,97,91,90,94,91,91,92,89,92,88,90], [1,0,0], { Pramuka:'SB', Wushu:'SB' }),
+    _mkHistRow(24, 'ZANIRA ATHAYALITA YUSUF', '0111010746', '232407016', 'P', [93,89,97,89,91,93,90,90,90,89,92,88,95], [3,0,0], { Pramuka:'SB', Wushu:'SB' })
+  ]
+};
+
+const CUSTOM_HISTORICAL_LEGER_STORAGE_KEY = 'aiis_custom_historical_leger_v1';
+
+function getCustomHistoricalLegerDB() {
+  try {
+    const raw = localStorage.getItem(CUSTOM_HISTORICAL_LEGER_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function getMergedHistoricalLegerDB() {
+  return Object.assign({}, BUILTIN_HISTORICAL_LEGER_DB, getCustomHistoricalLegerDB());
+}
+
+function normalizeSemesterForHistory(sem) {
+  const s = String(sem || '').toLowerCase();
+  if (s.includes('genap') || s.includes('semester 2') || s.includes('2')) return 'Genap';
+  return 'Ganjil';
+}
+
+/**
+ * Helper: Bangun dataset Leger kompatibel dengan Buku Leger (LegerView) jika memilih TA Historis (misal 2025/2026)
+ */
+function buildHistoricalLegerForMatrix(targetKelas, targetTA, targetSem) {
+  const db = getMergedHistoricalLegerDB();
+  const semKey = normalizeSemesterForHistory(targetSem);
+  const normKelas = typeof normalizeClassName === 'function' ? normalizeClassName(targetKelas) : String(targetKelas || '').toUpperCase().trim();
+  const lookupKey = `${targetTA}|${semKey}|${normKelas}`;
+  const rawRows = db[lookupKey];
+  if (!rawRows || rawRows.length === 0) return null;
+
+  const activeMapelConfigs = KOMPARASI_MAPEL_CONFIG.map(m => ({
+    id: m.key,
+    name: m.name,
+    abbr: m.abbr,
+    kkm: m.kkm
+  }));
+
+  const studentRows = rawRows.map((r, idx) => {
+    let totalScore = 0;
+    let validCount = 0;
+    let tuntasCount = 0;
+
+    const mapelScores = activeMapelConfigs.map(m => {
+      const val = r.scores[m.id];
+      const akhir = (val !== null && val !== undefined && !isNaN(val)) ? Number(val) : null;
+      const isTuntas = akhir !== null ? akhir >= m.kkm : false;
+      const predikat = akhir !== null ? (typeof getPredikatFromScore === 'function' ? getPredikatFromScore(akhir) : (akhir >= 92 ? 'A' : akhir >= 84 ? 'B' : akhir >= 75 ? 'C' : 'D')) : '-';
+      if (akhir !== null) {
+        totalScore += akhir;
+        validCount++;
+        if (isTuntas) tuntasCount++;
+      }
+      return {
+        mapelId: m.id,
+        mapelName: m.name,
+        abbr: m.abbr,
+        kkm: m.kkm,
+        tugas: akhir,
+        uts: akhir,
+        akhir: akhir,
+        predikat: predikat,
+        isTuntas: isTuntas,
+        capaian: ''
+      };
+    });
+
+    const average = validCount > 0 ? Number((totalScore / validCount).toFixed(2)) : null;
+    return {
+      no: r.no || (idx + 1),
+      nis: r.nis,
+      nisn: r.nisn,
+      nama: r.nama,
+      gender: r.gender || 'L',
+      kelas: normKelas,
+      mapelScores,
+      totalScore: validCount > 0 ? totalScore : null,
+      average,
+      tuntasCount,
+      validCount,
+      allTuntas: validCount > 0 && tuntasCount === activeMapelConfigs.length,
+      diniyah: { tahfidz: '-', adab: '-', ibadah: '-', b_arab: r.scores.B_ARAB || '-', ziyadah: '-', murojaah: '-' },
+      kepribadian: { ibadah: '-', akhlak: '-', kedisiplinan: '-', kerapihan: '-', kemandirian: '-', kepemimpinan: '-' },
+      presensi: r.presensi || { sakit: 0, izin: 0, alpa: 0 },
+      ekskul: r.ekskul || {},
+      rank: '-'
+    };
+  });
+
+  const ranked = studentRows.filter(s => s.average !== null).sort((a, b) => (b.totalScore - a.totalScore) || (b.average - a.average));
+  ranked.forEach((s, idx) => { s.rank = idx + 1; });
+  const topStudent = ranked.length > 0 ? ranked[0] : null;
+  studentRows.sort((a, b) => (a.no || 0) - (b.no || 0));
+
+  const mapelStats = activeMapelConfigs.map((m, mIdx) => {
+    let sum = 0, min = 100, max = 0, countTuntas = 0, countFilled = 0;
+    studentRows.forEach(s => {
+      const sc = s.mapelScores[mIdx]?.akhir;
+      if (sc !== null && sc !== undefined && !isNaN(sc)) {
+        countFilled++;
+        sum += sc;
+        if (sc < min) min = sc;
+        if (sc > max) max = sc;
+        if (sc >= m.kkm) countTuntas++;
+      }
+    });
+    return {
+      mapelId: m.id,
+      mapelName: m.name,
+      abbr: m.abbr,
+      kkm: m.kkm,
+      avg: countFilled > 0 ? (sum / countFilled).toFixed(2) : '-',
+      min: countFilled > 0 ? min : '-',
+      max: countFilled > 0 ? max : '-',
+      passPct: countFilled > 0 ? Math.round((countTuntas / countFilled) * 100) : '-'
+    };
+  });
+
+  const validAvgs = studentRows.filter(s => s.average !== null).map(s => s.average);
+  const grandTotalAvg = validAvgs.length > 0 ? (validAvgs.reduce((a, b) => a + b, 0) / validAvgs.length).toFixed(2) : '-';
+  const totalTuntas = studentRows.reduce((a, s) => a + s.tuntasCount, 0);
+  const totalFilled = studentRows.reduce((a, s) => a + s.validCount, 0);
+  const classPassRate = totalFilled > 0 ? Math.round((totalTuntas / totalFilled) * 100) + '%' : '-';
+
+  return {
+    kelas: normKelas,
+    tahunAjaran: targetTA,
+    semester: semKey,
+    isHistorical: true,
+    activeMapelConfigs,
+    students: studentRows,
+    topStudent,
+    mapelStats,
+    grandTotalAvg,
+    classPassRate
+  };
+}
+
+// ============================================================================
+// ENGINE KOMPARASI LEGER ANTAR TAHUN AJARAN & SEMESTER
+// ============================================================================
+
+let komparasiMapelChartInstance = null;
+let komparasiPredikatChartInstance = null;
+let lastKomparasiResult = null;
+
+/**
+ * Ambil dataset seragam (13 Mapel Komparasi) untuk satu periode (TA + Semester + Cakupan Kelas)
+ */
+function getUnifiedLegerPeriodDataset(ta, sem, kelasScope) {
+  const db = getMergedHistoricalLegerDB();
+  const targetClasses = kelasScope === 'SEMUA_IX'
+    ? ['IX ABU BAKAR', 'IX UMMU SALAMAH']
+    : [kelasScope];
+
+  const allStudents = [];
+
+  targetClasses.forEach(cls => {
+    const normCls = typeof normalizeClassName === 'function' ? normalizeClassName(cls) : cls.toUpperCase();
+    const semKey = normalizeSemesterForHistory(sem);
+    const histKey = `${ta}|${semKey}|${normCls}`;
+
+    if (db[histKey] && db[histKey].length > 0) {
+      db[histKey].forEach(r => {
+        const vals = KOMPARASI_MAPEL_CONFIG.map(m => r.scores[m.key]).filter(v => v !== null && v !== undefined && !isNaN(v));
+        const total = vals.reduce((a, b) => a + b, 0);
+        const avg = vals.length > 0 ? Number((total / vals.length).toFixed(2)) : null;
+        allStudents.push({
+          nama: r.nama,
+          nisn: String(r.nisn || ''),
+          nis: String(r.nis || ''),
+          kelas: normCls,
+          gender: r.gender || 'L',
+          scores: Object.assign({}, r.scores),
+          total,
+          average: avg,
+          presensi: r.presensi || { sakit: 0, izin: 0, alpa: 0 },
+          ekskul: r.ekskul || {},
+          rank: '-'
+        });
+      });
+    } else if (ta === '2026/2027' || ta === (AppState?.cmsSettings?.academic_year || '2026/2027')) {
+      // Ambil dari data aktif AppState (2026/2027) & petakan ke 13 mapel komparasi
+      const studentsInClass = (AppState.muridList || []).filter(m =>
+        (typeof normalizeClassName === 'function' ? normalizeClassName(m.kelas) : String(m.kelas).toUpperCase()) === normCls
+      );
+
+      const akMap = new Map();
+      (AppState.akademikList || []).forEach(item => {
+        if (!item.nis) return;
+        akMap.set(`${String(item.nis)}_${String(item.mata_pelajaran).toLowerCase()}`, item);
+      });
+
+      studentsInClass.forEach(s => {
+        const nisStr = String(s.nis);
+        const scores = {};
+        let total = 0;
+        let count = 0;
+
+        KOMPARASI_MAPEL_CONFIG.forEach(m => {
+          if (!m.map2627 || m.map2627.length === 0) {
+            scores[m.key] = null;
+            return;
+          }
+          const subVals = [];
+          m.map2627.forEach(mName => {
+            const ak = akMap.get(`${nisStr}_${mName.toLowerCase()}`);
+            if (ak) {
+              const raw = ak.nilai_akhir !== undefined && ak.nilai_akhir !== null && ak.nilai_akhir !== ''
+                ? Number(ak.nilai_akhir)
+                : (ak.nilai_uts !== undefined && ak.nilai_uts !== null && ak.nilai_uts !== '' ? Number(ak.nilai_uts) : null);
+              if (raw !== null && !isNaN(raw)) subVals.push(raw);
+            }
+          });
+          if (subVals.length > 0) {
+            const avgSub = Math.round(subVals.reduce((a, b) => a + b, 0) / subVals.length);
+            scores[m.key] = avgSub;
+            total += avgSub;
+            count++;
+          } else {
+            scores[m.key] = null;
+          }
+        });
+
+        allStudents.push({
+          nama: s.nama_murid || s.nama_santri || 'Siswa',
+          nisn: String(s.nisn || s.nis || ''),
+          nis: nisStr,
+          kelas: normCls,
+          gender: s.jenis_kelamin || 'L',
+          scores,
+          total: count > 0 ? total : null,
+          average: count > 0 ? Number((total / count).toFixed(2)) : null,
+          presensi: {
+            sakit: Number(s.kehadiran_s ?? s.sakit ?? 0),
+            izin: Number(s.kehadiran_i ?? s.izin ?? 0),
+            alpa: Number(s.kehadiran_a ?? s.alpa ?? 0)
+          },
+          ekskul: {},
+          rank: '-'
+        });
+      });
+    }
+  });
+
+  // Hitung Ranking per Rombel (atau keseluruhan jika 1 rombel)
+  const byClass = {};
+  allStudents.forEach(s => {
+    if (!byClass[s.kelas]) byClass[s.kelas] = [];
+    byClass[s.kelas].push(s);
+  });
+  Object.values(byClass).forEach(list => {
+    const valid = list.filter(x => x.average !== null).sort((a, b) => (b.average - a.average) || ((b.total || 0) - (a.total || 0)));
+    valid.forEach((x, idx) => { x.rank = idx + 1; });
+  });
+
+  // Statistik per Mapel & Distribusi Predikat
+  const predikatCounts = { A: 0, B: 0, C: 0, D: 0 };
+  let totalTuntas = 0;
+  let totalEntries = 0;
+
+  const mapelStats = KOMPARASI_MAPEL_CONFIG.map(m => {
+    const vals = [];
+    let tuntas = 0;
+    allStudents.forEach(s => {
+      const v = s.scores[m.key];
+      if (v !== null && v !== undefined && !isNaN(v)) {
+        vals.push(v);
+        totalEntries++;
+        if (v >= m.kkm) { tuntas++; totalTuntas++; }
+        if (v >= 92) predikatCounts.A++;
+        else if (v >= 84) predikatCounts.B++;
+        else if (v >= 75) predikatCounts.C++;
+        else predikatCounts.D++;
+      }
+    });
+    const avg = vals.length > 0 ? Number((vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(2)) : null;
+    return {
+      key: m.key,
+      abbr: m.abbr,
+      name: m.name,
+      kkm: m.kkm,
+      count: vals.length,
+      avg,
+      min: vals.length > 0 ? Math.min(...vals) : null,
+      max: vals.length > 0 ? Math.max(...vals) : null,
+      passRate: vals.length > 0 ? Math.round((tuntas / vals.length) * 100) : null
+    };
+  });
+
+  const validStudentAvgs = allStudents.filter(s => s.average !== null).map(s => s.average);
+  const overallAvg = validStudentAvgs.length > 0
+    ? Number((validStudentAvgs.reduce((a, b) => a + b, 0) / validStudentAvgs.length).toFixed(2))
+    : null;
+  const overallPassRate = totalEntries > 0 ? Number(((totalTuntas / totalEntries) * 100).toFixed(1)) : null;
+
+  return {
+    ta,
+    sem,
+    label: `${ta} (${sem})`,
+    kelasScope,
+    students: allStudents,
+    mapelStats,
+    overallAvg,
+    overallPassRate,
+    predikatCounts,
+    totalEntries
+  };
+}
+
+function applyKomparasiPreset(presetKey) {
+  const taA = document.getElementById('komp-ta-a');
+  const semA = document.getElementById('komp-sem-a');
+  const taB = document.getElementById('komp-ta-b');
+  const semB = document.getElementById('komp-sem-b');
+
+  if (presetKey === '2526_ganjil_vs_genap') {
+    if (taA) taA.value = '2025/2026';
+    if (semA) semA.value = 'Ganjil';
+    if (taB) taB.value = '2025/2026';
+    if (semB) semB.value = 'Genap';
+  } else if (presetKey === '2526_genap_vs_2627') {
+    if (taA) taA.value = '2025/2026';
+    if (semA) semA.value = 'Genap';
+    if (taB) taB.value = '2026/2027';
+    if (semB) semB.value = 'Tengah Semester 1';
+  } else if (presetKey === '2526_ganjil_vs_2627') {
+    if (taA) taA.value = '2025/2026';
+    if (semA) semA.value = 'Ganjil';
+    if (taB) taB.value = '2026/2027';
+    if (semB) semB.value = 'Tengah Semester 1';
+  }
+
+  document.querySelectorAll('.komp-preset-btn').forEach(btn => {
+    btn.className = 'komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-800 border border-slate-200 transition cursor-pointer';
+  });
+  const activeMap = {
+    '2526_ganjil_vs_genap': 'preset-btn-2526-gg',
+    '2526_genap_vs_2627': 'preset-btn-2526-2627',
+    '2526_ganjil_vs_2627': 'preset-btn-2526g-2627'
+  };
+  const activeBtn = document.getElementById(activeMap[presetKey]);
+  if (activeBtn) {
+    activeBtn.className = 'komp-preset-btn px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 text-white border border-indigo-600 shadow-xs transition cursor-pointer';
+  }
+
+  renderKomparasiLeger();
+}
+
+function renderKomparasiLeger() {
+  // Sinkronisasi dropdown Tahun Ajaran jika ada custom historical TA
+  syncKomparasiTADropdowns();
+
+  const taA = document.getElementById('komp-ta-a')?.value || '2025/2026';
+  const semA = document.getElementById('komp-sem-a')?.value || 'Ganjil';
+  const taB = document.getElementById('komp-ta-b')?.value || '2025/2026';
+  const semB = document.getElementById('komp-sem-b')?.value || 'Genap';
+  const kelasScope = document.getElementById('komp-kelas')?.value || 'SEMUA_IX';
+
+  const dataA = getUnifiedLegerPeriodDataset(taA, semA, kelasScope);
+  const dataB = getUnifiedLegerPeriodDataset(taB, semB, kelasScope);
+
+  lastKomparasiResult = { dataA, dataB, kelasScope };
+
+  // Update Print Header & Table Header Labels
+  const pTitle = document.getElementById('print-komp-periode-title');
+  const pKelas = document.getElementById('print-komp-kelas-title');
+  if (pTitle) pTitle.innerText = `${dataA.label} vs ${dataB.label}`;
+  if (pKelas) pKelas.innerText = kelasScope === 'SEMUA_IX' ? 'Semua Kelas IX (IX Abu Bakar & IX Ummu Salamah)' : kelasScope;
+
+  const legA = document.getElementById('komp-chart-legend-a');
+  const legB = document.getElementById('komp-chart-legend-b');
+  if (legA) legA.innerText = dataA.label;
+  if (legB) legB.innerText = dataB.label;
+
+  const thAvgA = document.getElementById('komp-th-avg-a');
+  const thAvgB = document.getElementById('komp-th-avg-b');
+  if (thAvgA) thAvgA.innerText = `Rata2 ${dataA.label}`;
+  if (thAvgB) thAvgB.innerText = `Rata2 ${dataB.label}`;
+
+  const thSiswaA = document.getElementById('komp-th-siswa-a');
+  const thSiswaB = document.getElementById('komp-th-siswa-b');
+  if (thSiswaA) thSiswaA.innerText = `Rata2 ${dataA.label}`;
+  if (thSiswaB) thSiswaB.innerText = `Rata2 ${dataB.label}`;
+
+  // 1. Update KPI Cards
+  const elAvgA = document.getElementById('komp-kpi-avg-a');
+  const elAvgB = document.getElementById('komp-kpi-avg-b');
+  const elAvgDelta = document.getElementById('komp-kpi-avg-delta');
+  if (elAvgA) elAvgA.innerText = dataA.overallAvg !== null ? dataA.overallAvg.toFixed(2) : '-';
+  if (elAvgB) elAvgB.innerText = dataB.overallAvg !== null ? dataB.overallAvg.toFixed(2) : '-';
+
+  if (elAvgDelta) {
+    if (dataA.overallAvg !== null && dataB.overallAvg !== null) {
+      const diff = Number((dataB.overallAvg - dataA.overallAvg).toFixed(2));
+      if (diff > 0) {
+        elAvgDelta.className = 'font-black px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        elAvgDelta.innerText = `▲ +${diff.toFixed(2)} poin`;
+      } else if (diff < 0) {
+        elAvgDelta.className = 'font-black px-2 py-0.5 rounded-full bg-rose-100 text-rose-800';
+        elAvgDelta.innerText = `▼ ${diff.toFixed(2)} poin`;
+      } else {
+        elAvgDelta.className = 'font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-700';
+        elAvgDelta.innerText = `= 0.00 (Stabil)`;
+      }
+    } else {
+      elAvgDelta.className = 'font-black px-2 py-0.5 rounded-full bg-slate-100 text-slate-500';
+      elAvgDelta.innerText = 'Data parsial';
+    }
+  }
+
+  const elCntA = document.getElementById('komp-kpi-count-a');
+  const elCntB = document.getElementById('komp-kpi-count-b');
+  if (elCntA) elCntA.innerText = `${dataA.students.length}`;
+  if (elCntB) elCntB.innerText = `${dataB.students.length}`;
+
+  // Hitung siswa yang cocok NISN/NIS di kedua periode
+  const mapA = new Map();
+  dataA.students.forEach(s => mapA.set(s.nisn || s.nis || s.nama, s));
+  let matchedCount = 0;
+  dataB.students.forEach(s => {
+    if (mapA.has(s.nisn || s.nis || s.nama)) matchedCount++;
+  });
+  const elMatchCnt = document.getElementById('komp-kpi-match-count');
+  const elMatchLbl = document.getElementById('komp-kpi-match-label');
+  if (elMatchCnt) elMatchCnt.innerText = matchedCount > 0 ? `${matchedCount} siswa` : 'Beda Angkatan';
+  if (elMatchLbl) elMatchLbl.innerText = matchedCount > 0 ? 'Siswa Terlacak Sama' : 'Mode Komparasi';
+
+  const elPassA = document.getElementById('komp-kpi-pass-a');
+  const elPassB = document.getElementById('komp-kpi-pass-b');
+  const elPredA = document.getElementById('komp-kpi-pred-a');
+  if (elPassA) elPassA.innerText = dataA.overallPassRate !== null ? `${dataA.overallPassRate}%` : '-';
+  if (elPassB) elPassB.innerText = dataB.overallPassRate !== null ? `${dataB.overallPassRate}%` : '-';
+  if (elPredA) elPredA.innerText = `${dataA.predikatCounts.A} → ${dataB.predikatCounts.A} entri`;
+
+  // Cari mapel paling naik & paling turun
+  const diffs = KOMPARASI_MAPEL_CONFIG.map((m, idx) => {
+    const a = dataA.mapelStats[idx].avg;
+    const b = dataB.mapelStats[idx].avg;
+    return {
+      name: m.name,
+      abbr: m.abbr,
+      diff: (a !== null && b !== null) ? Number((b - a).toFixed(2)) : null
+    };
+  }).filter(x => x.diff !== null);
+
+  diffs.sort((x, y) => y.diff - x.diff);
+  const best = diffs[0];
+  const worst = diffs[diffs.length - 1];
+
+  const elBestName = document.getElementById('komp-kpi-best-mapel');
+  const elBestDelta = document.getElementById('komp-kpi-best-delta');
+  const elDropName = document.getElementById('komp-kpi-drop-mapel');
+  const elDropDelta = document.getElementById('komp-kpi-drop-delta');
+
+  if (elBestName) elBestName.innerText = best ? `▲ ${best.abbr}` : '-';
+  if (elBestDelta) elBestDelta.innerText = best ? `${best.diff >= 0 ? '+' : ''}${best.diff.toFixed(2)}` : '-';
+  if (elDropName) elDropName.innerText = worst ? `▼ ${worst.abbr}` : '-';
+  if (elDropDelta) elDropDelta.innerText = worst ? `${worst.diff >= 0 ? '+' : ''}${worst.diff.toFixed(2)}` : '-';
+
+  // 2. Render Charts
+  renderKomparasiCharts(dataA, dataB);
+
+  // 3. Render Tabel Mapel
+  renderKomparasiMapelTable(dataA, dataB);
+
+  // 4. Render Tabel Siswa
+  renderKomparasiSiswaTable(dataA, dataB, matchedCount);
+
+  // 5. Render Ringkasan Rombel
+  renderKomparasiRombelCards(taA, semA, taB, semB);
+}
+
+function renderKomparasiCharts(dataA, dataB) {
+  if (typeof Chart === 'undefined') return;
+
+  // Chart 1: Bar Chart per Mapel
+  const ctxMapel = document.getElementById('chart-komparasi-mapel');
+  if (ctxMapel) {
+    if (komparasiMapelChartInstance) komparasiMapelChartInstance.destroy();
+    const labels = KOMPARASI_MAPEL_CONFIG.map(m => m.abbr);
+    const valsA = dataA.mapelStats.map(m => m.avg);
+    const valsB = dataB.mapelStats.map(m => m.avg);
+
+    komparasiMapelChartInstance = new Chart(ctxMapel, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: dataA.label,
+            data: valsA,
+            backgroundColor: 'rgba(59, 130, 246, 0.82)',
+            borderColor: 'rgb(37, 99, 235)',
+            borderWidth: 1,
+            borderRadius: 6
+          },
+          {
+            label: dataB.label,
+            data: valsB,
+            backgroundColor: 'rgba(16, 185, 129, 0.85)',
+            borderColor: 'rgb(5, 150, 105)',
+            borderWidth: 1,
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: (ctx) => `${ctx.dataset.label}: ${ctx.raw !== null ? ctx.raw : 'Belum ada data'}`
+            }
+          }
+        },
+        scales: {
+          y: {
+            min: 65,
+            max: 100,
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { size: 10, weight: 'bold' } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: 'bold' } }
+          }
+        }
+      }
+    });
+  }
+
+  // Chart 2: Distribusi Predikat A/B/C/D
+  const ctxPred = document.getElementById('chart-komparasi-predikat');
+  if (ctxPred) {
+    if (komparasiPredikatChartInstance) komparasiPredikatChartInstance.destroy();
+    komparasiPredikatChartInstance = new Chart(ctxPred, {
+      type: 'bar',
+      data: {
+        labels: ['A (92–100)', 'B (84–91)', 'C (75–83)', 'D (<75)'],
+        datasets: [
+          {
+            label: dataA.label,
+            data: [dataA.predikatCounts.A, dataA.predikatCounts.B, dataA.predikatCounts.C, dataA.predikatCounts.D],
+            backgroundColor: 'rgba(59, 130, 246, 0.82)',
+            borderRadius: 6
+          },
+          {
+            label: dataB.label,
+            data: [dataB.predikatCounts.A, dataB.predikatCounts.B, dataB.predikatCounts.C, dataB.predikatCounts.D],
+            backgroundColor: 'rgba(16, 185, 129, 0.85)',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 10, weight: 'bold' } } }
+        },
+        scales: {
+          y: {
+            beginAtZero: true,
+            grid: { color: '#f1f5f9' },
+            ticks: { font: { size: 10 } }
+          },
+          x: {
+            grid: { display: false },
+            ticks: { font: { size: 10, weight: 'bold' } }
+          }
+        }
+      }
+    });
+  }
+}
+
+function renderKomparasiMapelTable(dataA, dataB) {
+  const tbody = document.getElementById('komp-mapel-tbody');
+  if (!tbody) return;
+
+  tbody.innerHTML = KOMPARASI_MAPEL_CONFIG.map((m, idx) => {
+    const stA = dataA.mapelStats[idx];
+    const stB = dataB.mapelStats[idx];
+    const diff = (stA.avg !== null && stB.avg !== null) ? Number((stB.avg - stA.avg).toFixed(2)) : null;
+
+    let diffBadge = `<span class="text-slate-400 font-mono">-</span>`;
+    let trenBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500">N/A</span>`;
+
+    if (diff !== null) {
+      if (diff > 0.2) {
+        diffBadge = `<span class="font-mono font-black text-emerald-700">+${diff.toFixed(2)}</span>`;
+        trenBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 inline-flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-arrow-trend-up"></i> Meningkat</span>`;
+      } else if (diff < -0.2) {
+        diffBadge = `<span class="font-mono font-black text-rose-700">${diff.toFixed(2)}</span>`;
+        trenBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-200 inline-flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-arrow-trend-down"></i> Menurun</span>`;
+      } else {
+        diffBadge = `<span class="font-mono font-bold text-slate-700">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</span>`;
+        trenBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 border border-slate-200 inline-flex items-center gap-1 whitespace-nowrap"><i class="fa-solid fa-minus"></i> Stabil</span>`;
+      }
+    }
+
+    const minMaxA = (stA.min !== null && stA.max !== null) ? `${stA.min} – ${stA.max}` : '-';
+    const minMaxB = (stB.min !== null && stB.max !== null) ? `${stB.min} – ${stB.max}` : '-';
+    const passText = `${stA.passRate !== null ? stA.passRate + '%' : '-'} → ${stB.passRate !== null ? stB.passRate + '%' : '-'}`;
+
+    return `
+      <tr class="hover:bg-slate-50/80 transition">
+        <td class="px-3 py-2.5 text-center font-mono text-slate-500 border-r border-slate-200">${idx + 1}</td>
+        <td class="px-4 py-2.5 border-r border-slate-200">
+          <div class="font-bold text-slate-900">${m.name}</div>
+          <div class="text-[10px] text-slate-400 font-semibold">${m.abbr} • KKM ${m.kkm}</div>
+        </td>
+        <td class="px-3 py-2.5 text-center font-mono font-black text-blue-800 bg-blue-50/30 border-r border-slate-200">${stA.avg !== null ? stA.avg.toFixed(2) : '-'}</td>
+        <td class="px-3 py-2.5 text-center font-mono text-[11px] text-slate-600 bg-blue-50/10 border-r border-slate-200">${minMaxA}</td>
+        <td class="px-3 py-2.5 text-center font-mono font-black text-emerald-800 bg-emerald-50/30 border-r border-slate-200">${stB.avg !== null ? stB.avg.toFixed(2) : '-'}</td>
+        <td class="px-3 py-2.5 text-center font-mono text-[11px] text-slate-600 bg-emerald-50/10 border-r border-slate-200">${minMaxB}</td>
+        <td class="px-3 py-2.5 text-center border-r border-slate-200">${diffBadge}</td>
+        <td class="px-3 py-2.5 text-center border-r border-slate-200">${trenBadge}</td>
+        <td class="px-3 py-2.5 text-center font-mono text-[11px] font-bold text-slate-700">${passText}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderKomparasiSiswaTable(dataA, dataB, matchedCount) {
+  const tbody = document.getElementById('komp-siswa-tbody');
+  const badge = document.getElementById('komp-tab-siswa-badge');
+  const modeText = document.getElementById('komp-siswa-mode-text');
+  if (!tbody) return;
+
+  const mapA = new Map();
+  const mapB = new Map();
+  const keysOrder = [];
+  const seen = new Set();
+
+  dataA.students.forEach(s => {
+    const k = s.nisn || s.nis || s.nama;
+    mapA.set(k, s);
+    if (!seen.has(k)) { seen.add(k); keysOrder.push(k); }
+  });
+  dataB.students.forEach(s => {
+    const k = s.nisn || s.nis || s.nama;
+    mapB.set(k, s);
+    if (!seen.has(k)) { seen.add(k); keysOrder.push(k); }
+  });
+
+  if (badge) badge.innerText = keysOrder.length;
+  if (modeText) {
+    modeText.innerHTML = matchedCount > 0
+      ? `Ditemukan <strong>${matchedCount} peserta didik</strong> yang sama pada kedua periode (pelacakan progres nilai & peringkat otomatis berdasarkan NISN).`
+      : `Menampilkan perbandingan daftar peserta didik antar angkatan (<strong>${dataA.students.length} siswa</strong> di Periode A &amp; <strong>${dataB.students.length} siswa</strong> di Periode B).`;
+  }
+
+  if (keysOrder.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="11" class="px-6 py-10 text-center text-slate-400">Belum ada data leger pada periode yang dipilih.</td></tr>`;
+    return;
+  }
+
+  // Sort by kelas then nama
+  const combined = keysOrder.map(k => {
+    const a = mapA.get(k) || null;
+    const b = mapB.get(k) || null;
+    const ref = b || a;
+    return { key: k, a, b, nama: ref.nama, nisn: ref.nisn, nis: ref.nis, kelas: ref.kelas };
+  }).sort((x, y) => x.kelas.localeCompare(y.kelas) || x.nama.localeCompare(y.nama));
+
+  tbody.innerHTML = combined.map((row, idx) => {
+    const avgA = row.a && row.a.average !== null ? row.a.average : null;
+    const avgB = row.b && row.b.average !== null ? row.b.average : null;
+    const rankA = row.a ? row.a.rank : '-';
+    const rankB = row.b ? row.b.rank : '-';
+
+    let diffHtml = '<span class="text-slate-400 font-mono">-</span>';
+    let statusBadge = '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-500 whitespace-nowrap">1 Periode</span>';
+
+    if (avgA !== null && avgB !== null) {
+      const diff = Number((avgB - avgA).toFixed(2));
+      if (diff > 0.2) {
+        diffHtml = `<span class="font-mono font-black text-emerald-700">+${diff.toFixed(2)}</span>`;
+        statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 whitespace-nowrap">▲ Meningkat</span>`;
+      } else if (diff < -0.2) {
+        diffHtml = `<span class="font-mono font-black text-rose-700">${diff.toFixed(2)}</span>`;
+        statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-rose-100 text-rose-800 border border-rose-200 whitespace-nowrap">▼ Menurun</span>`;
+      } else {
+        diffHtml = `<span class="font-mono font-bold text-slate-700">${diff >= 0 ? '+' : ''}${diff.toFixed(2)}</span>`;
+        statusBadge = `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">= Konsisten</span>`;
+      }
+    } else if (row.b && !row.a) {
+      statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap">Baru di B</span>`;
+    } else if (row.a && !row.b) {
+      statusBadge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200 whitespace-nowrap">Hanya di A</span>`;
+    }
+
+    let rankDeltaHtml = '<span class="text-slate-400 font-mono">-</span>';
+    if (typeof rankA === 'number' && typeof rankB === 'number') {
+      const rDiff = rankA - rankB; // Positif = peringkat naik (misal Rank 5 -> Rank 2 = +3)
+      if (rDiff > 0) rankDeltaHtml = `<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-mono font-black text-[10px]">▲ +${rDiff}</span>`;
+      else if (rDiff < 0) rankDeltaHtml = `<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-mono font-black text-[10px]">▼ ${rDiff}</span>`;
+      else rankDeltaHtml = `<span class="text-slate-500 font-mono text-[10px] font-bold">Tetap</span>`;
+    }
+
+    const absRef = row.b?.presensi || row.a?.presensi || { sakit: 0, izin: 0, alpa: 0 };
+    const absText = `${absRef.sakit}/${absRef.izin}/${absRef.alpa}`;
+
+    return `
+      <tr class="hover:bg-slate-50 transition komp-siswa-row" data-search="${row.nama.toLowerCase()} ${row.nisn} ${row.nis} ${row.kelas.toLowerCase()}">
+        <td class="px-2 py-2.5 text-center font-mono text-slate-500 border-r border-slate-200">${idx + 1}</td>
+        <td class="px-3 py-2.5 border-r border-slate-200">
+          <div class="font-bold text-slate-900">${row.nama}</div>
+          <div class="text-[10px] font-mono text-slate-400">NISN: ${row.nisn} • NIS: ${row.nis}</div>
+        </td>
+        <td class="px-3 py-2.5 text-center border-r border-slate-200">
+          <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[10px] font-bold whitespace-nowrap">${row.kelas}</span>
+        </td>
+        <td class="px-3 py-2.5 text-center font-mono font-black text-blue-800 bg-blue-50/30 border-r border-slate-200">${avgA !== null ? avgA.toFixed(2) : '-'}</td>
+        <td class="px-2 py-2.5 text-center font-mono font-bold text-blue-700 bg-blue-50/10 border-r border-slate-200">${rankA !== '-' ? '#' + rankA : '-'}</td>
+        <td class="px-3 py-2.5 text-center font-mono font-black text-emerald-800 bg-emerald-50/30 border-r border-slate-200">${avgB !== null ? avgB.toFixed(2) : '-'}</td>
+        <td class="px-2 py-2.5 text-center font-mono font-bold text-emerald-700 bg-emerald-50/10 border-r border-slate-200">${rankB !== '-' ? '#' + rankB : '-'}</td>
+        <td class="px-3 py-2.5 text-center border-r border-slate-200">${diffHtml}</td>
+        <td class="px-3 py-2.5 text-center border-r border-slate-200">${rankDeltaHtml}</td>
+        <td class="px-3 py-2.5 text-center font-mono text-[11px] text-slate-600 border-r border-slate-200">${absText}</td>
+        <td class="px-3 py-2.5 text-center">${statusBadge}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function renderKomparasiRombelCards(taA, semA, taB, semB) {
+  const container = document.getElementById('komp-rombel-cards-container');
+  if (!container) return;
+
+  const rombels = ['IX ABU BAKAR', 'IX UMMU SALAMAH'];
+  container.innerHTML = rombels.map(cls => {
+    const dA = getUnifiedLegerPeriodDataset(taA, semA, cls);
+    const dB = getUnifiedLegerPeriodDataset(taB, semB, cls);
+    const diff = (dA.overallAvg !== null && dB.overallAvg !== null) ? Number((dB.overallAvg - dA.overallAvg).toFixed(2)) : null;
+    const topA = dA.students.find(s => s.rank === 1);
+    const topB = dB.students.find(s => s.rank === 1);
+    const isIkhwan = cls.includes('ABU BAKAR');
+
+    return `
+      <div class="p-4 rounded-2xl border ${isIkhwan ? 'border-blue-200 bg-blue-50/30' : 'border-emerald-200 bg-emerald-50/30'} space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h4 class="font-black text-sm text-slate-900">${cls}</h4>
+            <p class="text-[11px] text-slate-500">${isIkhwan ? 'Rombel Ikhwan' : 'Rombel Akhwat'} • Perbandingan ${dA.label} vs ${dB.label}</p>
+          </div>
+          ${diff !== null ? `<span class="px-2.5 py-1 rounded-full text-xs font-black ${diff >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${diff >= 0 ? '▲ +' : '▼ '}${diff.toFixed(2)}</span>` : ''}
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+            <span class="text-[10px] font-extrabold text-blue-700 uppercase block">${dA.label}</span>
+            <div class="text-xl font-black font-mono text-slate-900">${dA.overallAvg !== null ? dA.overallAvg.toFixed(2) : '-'}</div>
+            <div class="text-[11px] text-slate-500">${dA.students.length} Siswa • Tuntas ${dA.overallPassRate !== null ? dA.overallPassRate + '%' : '-'}</div>
+            <div class="text-[10px] text-amber-800 font-bold truncate pt-1 border-t border-slate-100" title="${topA ? topA.nama : '-'}">🥇 ${topA ? topA.nama + ' (' + topA.average + ')' : '-'}</div>
+          </div>
+          <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1">
+            <span class="text-[10px] font-extrabold text-emerald-700 uppercase block">${dB.label}</span>
+            <div class="text-xl font-black font-mono text-slate-900">${dB.overallAvg !== null ? dB.overallAvg.toFixed(2) : '-'}</div>
+            <div class="text-[11px] text-slate-500">${dB.students.length} Siswa • Tuntas ${dB.overallPassRate !== null ? dB.overallPassRate + '%' : '-'}</div>
+            <div class="text-[10px] text-amber-800 font-bold truncate pt-1 border-t border-slate-100" title="${topB ? topB.nama : '-'}">🥇 ${topB ? topB.nama + ' (' + topB.average + ')' : '-'}</div>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function switchKomparasiTab(tabName) {
+  document.querySelectorAll('.komp-tab-panel').forEach(p => p.classList.add('hidden'));
+  const target = document.getElementById('komp-tab-panel-' + tabName);
+  if (target) target.classList.remove('hidden');
+
+  document.querySelectorAll('.komp-tab-btn').forEach(b => {
+    b.className = 'komp-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 transition flex items-center gap-1.5 cursor-pointer';
+  });
+  const activeBtn = document.getElementById('komp-tab-btn-' + tabName);
+  if (activeBtn) {
+    activeBtn.className = 'komp-tab-btn px-3.5 py-2 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs transition flex items-center gap-1.5 cursor-pointer';
+  }
+
+  const searchWrap = document.getElementById('komp-siswa-search-wrap');
+  if (searchWrap) {
+    if (tabName === 'siswa') searchWrap.classList.remove('hidden');
+    else searchWrap.classList.add('hidden');
+  }
+}
+
+function filterKomparasiSiswaRows() {
+  const q = (document.getElementById('komp-siswa-search')?.value || '').toLowerCase().trim();
+  document.querySelectorAll('.komp-siswa-row').forEach(tr => {
+    const hay = tr.getAttribute('data-search') || '';
+    tr.style.display = (!q || hay.includes(q)) ? '' : 'none';
+  });
+}
+
+function syncKomparasiTADropdowns() {
+  const db = getMergedHistoricalLegerDB();
+  const taSet = new Set(['2025/2026', '2026/2027', '2024/2025']);
+  Object.keys(db).forEach(k => {
+    const parts = k.split('|');
+    if (parts[0]) taSet.add(parts[0]);
+  });
+  const sortedTAs = Array.from(taSet).sort().reverse();
+  ['komp-ta-a', 'komp-ta-b'].forEach(id => {
+    const sel = document.getElementById(id);
+    if (!sel) return;
+    const prev = sel.value;
+    if (sel.options.length !== sortedTAs.length) {
+      sel.innerHTML = sortedTAs.map(t => `<option value="${t}">${t}${t === '2026/2027' ? ' (Aktif)' : ''}</option>`).join('');
+      if (prev && sortedTAs.includes(prev)) sel.value = prev;
+    }
+  });
+}
+
+function exportKomparasiLegerCSV() {
+  if (!lastKomparasiResult) {
+    renderKomparasiLeger();
+  }
+  const { dataA, dataB, kelasScope } = lastKomparasiResult;
+  const rows = [
+    ['LAPORAN KOMPARASI LEGER PER TAHUN AJARAN - SMP AL-IMAM ISLAMIC SCHOOL'],
+    [`Periode A: ${dataA.label}`, `Periode B: ${dataB.label}`, `Cakupan: ${kelasScope}`],
+    [],
+    ['NO', 'MATA PELAJARAN', `RATA2 ${dataA.label}`, 'MIN-MAX A', `RATA2 ${dataB.label}`, 'MIN-MAX B', 'SELISIH (DELTA)', 'TUNTAS A (%)', 'TUNTAS B (%)']
+  ];
+
+  KOMPARASI_MAPEL_CONFIG.forEach((m, idx) => {
+    const a = dataA.mapelStats[idx];
+    const b = dataB.mapelStats[idx];
+    const diff = (a.avg !== null && b.avg !== null) ? (b.avg - a.avg).toFixed(2) : '-';
+    rows.push([
+      idx + 1,
+      `"${m.name}"`,
+      a.avg !== null ? a.avg.toFixed(2) : '-',
+      a.min !== null ? `${a.min}-${a.max}` : '-',
+      b.avg !== null ? b.avg.toFixed(2) : '-',
+      b.min !== null ? `${b.min}-${b.max}` : '-',
+      diff,
+      a.passRate !== null ? a.passRate : '-',
+      b.passRate !== null ? b.passRate : '-'
+    ]);
+  });
+
+  const csvContent = 'data:text/csv;charset=utf-8,' + rows.map(e => e.join(',')).join('\n');
+  const link = document.createElement('a');
+  link.setAttribute('href', encodeURI(csvContent));
+  link.setAttribute('download', `Komparasi_Leger_${dataA.ta.replace('/', '-')}_vs_${dataB.ta.replace('/', '-')}.csv`);
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  if (typeof showToast === 'function') showToast('Laporan Komparasi Leger berhasil diekspor ke CSV/Excel!', 'success');
+}
+
+function printKomparasiLeger() {
+  window.print();
+}
+
+function openImportLegerHistorisModal() {
+  const modal = document.getElementById('modal-import-leger-historis');
+  if (modal) modal.classList.remove('hidden');
+}
+
+function closeImportLegerHistorisModal() {
+  const modal = document.getElementById('modal-import-leger-historis');
+  if (modal) modal.classList.add('hidden');
+}
+
+function saveImportedHistoricalLeger() {
+  const ta = (document.getElementById('import-hist-ta')?.value || '').trim();
+  const sem = document.getElementById('import-hist-sem')?.value || 'Ganjil';
+  const kelas = document.getElementById('import-hist-kelas')?.value || 'IX ABU BAKAR';
+  const raw = (document.getElementById('import-hist-raw')?.value || '').trim();
+
+  if (!ta || !raw) {
+    if (typeof showToast === 'function') showToast('Mohon isi Tahun Ajaran dan tempel data nilai siswa terlebih dahulu.', 'warning');
+    return;
+  }
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const parsedRows = [];
+
+  lines.forEach((line, idx) => {
+    const cols = line.includes('\t') ? line.split('\t') : line.split(',');
+    if (cols.length < 6) return;
+    // Skip header line if first col is "NO" or "NAMA"
+    const first = cols[0].trim().toUpperCase();
+    if (first === 'NO' || first === 'NAMA' || first === 'NAMA SISWA') return;
+
+    // Deteksi apakah kolom 0 adalah nomor urut angka
+    let offset = 0;
+    if (/^\d+$/.test(cols[0].trim()) && cols.length >= 16) offset = 1;
+
+    const nama = (cols[offset] || '').trim();
+    const nisn = (cols[offset + 1] || '').trim();
+    const nis = (cols[offset + 2] || '').trim();
+    const scoreVals = [];
+    for (let i = 0; i < 13; i++) {
+      const v = cols[offset + 3 + i];
+      const num = v !== undefined && v !== '' ? Number(String(v).replace(',', '.').trim()) : null;
+      scoreVals.push(num !== null && !isNaN(num) ? num : null);
+    }
+    if (nama) {
+      const gender = kelas.includes('SALAMAH') || kelas.includes('AISYAH') || kelas.includes('KHODIJAH') ? 'P' : 'L';
+      parsedRows.push(_mkHistRow(parsedRows.length + 1, nama, nisn, nis, gender, scoreVals, [0, 0, 0], {}));
+    }
+  });
+
+  if (parsedRows.length === 0) {
+    if (typeof showToast === 'function') showToast('Format data tidak terbaca. Pastikan kolom dipisahkan Tab/Koma sesuai panduan.', 'error');
+    return;
+  }
+
+  const customDb = getCustomHistoricalLegerDB();
+  const key = `${ta}|${sem}|${kelas}`;
+  customDb[key] = parsedRows;
+  localStorage.setItem(CUSTOM_HISTORICAL_LEGER_STORAGE_KEY, JSON.stringify(customDb));
+
+  closeImportLegerHistorisModal();
+  syncKomparasiTADropdowns();
+
+  const taA = document.getElementById('komp-ta-a');
+  const semA = document.getElementById('komp-sem-a');
+  if (taA) taA.value = ta;
+  if (semA) semA.value = sem;
+
+  renderKomparasiLeger();
+  if (typeof showToast === 'function') showToast(`Berhasil mengimpor ${parsedRows.length} siswa untuk Leger ${ta} (${sem}) kelas ${kelas}!`, 'success');
+}
+
+// Expose globals
+window.buildHistoricalLegerForMatrix = buildHistoricalLegerForMatrix;
+window.renderKomparasiLeger = renderKomparasiLeger;
+window.applyKomparasiPreset = applyKomparasiPreset;
+window.switchKomparasiTab = switchKomparasiTab;
+window.filterKomparasiSiswaRows = filterKomparasiSiswaRows;
+window.exportKomparasiLegerCSV = exportKomparasiLegerCSV;
+window.printKomparasiLeger = printKomparasiLeger;
+window.openImportLegerHistorisModal = openImportLegerHistorisModal;
+window.closeImportLegerHistorisModal = closeImportLegerHistorisModal;
+window.saveImportedHistoricalLeger = saveImportedHistoricalLeger;
+</script>

@@ -1901,6 +1901,7 @@ function switchView(viewName) {
       renderLegerGrid();
       break;
     case 'leger': renderLegerMatrix(); break;
+    case 'komparasi_leger': if (typeof renderKomparasiLeger === 'function') renderKomparasiLeger(); break;
     case 'kepemimpinan': loadNilaiKepemimpinan(); renderKepribadianGrid(); break;
     case 'diniyah': loadNilaiDiniyah(); break;
     case 'murid': loadMuridList(); break;
@@ -9342,6 +9343,12 @@ function buildLegerDataset(targetKelas, targetTA, targetSem) {
   const assignedClass = getUserAssignedClass();
   if (isWalas && assignedClass) {
     targetKelas = assignedClass;
+  }
+
+  // Cek apakah Tahun Ajaran yang dipilih memiliki dataset Leger Historis (misal TA 2025/2026)
+  if (typeof buildHistoricalLegerForMatrix === 'function') {
+    const histData = buildHistoricalLegerForMatrix(targetKelas, targetTA, targetSem);
+    if (histData) return histData;
   }
 
   const isMapel = isUserGuruMapel();
